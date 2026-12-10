@@ -7,7 +7,11 @@ def decrypt():
     print("Welcome to Caesar Cipher Decryption.\n")
     encrypted_message = input("Enter the message you would like to decrypt: ").strip()
     print()
-    key = int(input("Enter key to decrypt: "))
+    try:
+        key = int(input("Enter key to decrypt: "))
+    except ValueError:
+        print("Invalid key. Please enter an integer.")
+        return
     
     decrypted_message = "".join([
         chr(((ord(c) - 97 - key) % 26) + 97) if 'a' <= c <= 'z' else c

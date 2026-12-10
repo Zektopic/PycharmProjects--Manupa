@@ -52,7 +52,7 @@ def select_op(choice):
       try:
         num1 = float(num1s)
         break
-      except:
+      except ValueError:
         print("Not a valid number,please enter again")
         continue
     
@@ -66,7 +66,7 @@ def select_op(choice):
       try:  
         num2 = float(num2s)
         break
-      except:
+      except ValueError:
         print("Not a valid number,please enter again")
         continue
     
@@ -108,10 +108,13 @@ if __name__ == "__main__":
     print("8.Reset    : $ ")
     print("8.History  : ? ")
     # take input from the user
-    choice = input("Enter choice(+,-,*,/,^,%,#,$,?): ")
+    try:
+      choice = input("Enter choice(+,-,*,/,^,%,#,$,?): ")
+    except EOFError:
+      break
     print(choice)
     c1 +=1
     if(select_op(choice) == -1):
       #program ends here
       print("Done. Terminating")
-      exit()
+      break
