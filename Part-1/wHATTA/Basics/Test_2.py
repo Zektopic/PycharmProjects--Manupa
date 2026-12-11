@@ -18,7 +18,7 @@ def main():
             print(" App closing ..... Press ENTER")
             i = i + 1
         else:
-            print("I don't understand? ")
+            print("I don't understand?")
 
 
 if __name__ == '__main__':

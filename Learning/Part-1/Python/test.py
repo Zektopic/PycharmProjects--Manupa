@@ -66,55 +66,67 @@ if __name__ == '__main__':
         print("8.Reset    : $ ")
 
         # take input from the user
-        choice = input("Enter choice(+,-,*,/,^,%,#,$): ")
+        try:
+            choice = input("Enter choice(+,-,*,/,^,%,#,$): ")
+        except EOFError:
+            break
         print(choice)
-        select_op(choice)
-        if(select_op(choice) == -1):
+        op_status = select_op(choice)
+        if op_status == -1:
         #program ends here
             print("Done. Terminating")
-            exit()
-        elif(select_op(choice) == 0):
+            break
+        elif op_status == 0:
             c1 = True
             c2 = False
-            while(c1 == True):
-                a = input("Enter first number: ")
+            while c1:
+                try:
+                    a = input("Enter first number: ")
+                except EOFError:
+                    c1 = False
+                    break
                 print(a)
                 try:
                     a = float(a)
                     c1 = False
                     c2 = True
 
-                except Exception:
-                    if(a[-1]=='$'):
+                except ValueError:
+                    if a.endswith('$'):
                         choice = '$'
                         select_op(choice)
-                        b ="1"
+                        b = "1"
                         break
-                    elif(a[-1]=='#'):
+                    elif a.endswith('#'):
                         print("Done. Terminating")
-                        exit()
+                        raise SystemExit(0)
                     else:
                         print("Not a valid number,please enter again")
                         c1 = True
-            while(c2 == True):
-                b = input("Enter second number: ")
+            while c2:
+                try:
+                    b = input("Enter second number: ")
+                except EOFError:
+                    c2 = False
+                    break
                 print(b)
                 try:
                     b = float(b)
                     c2 = False
 
-                except Exception:
-                    if(b[-1]=="$"):
+                except ValueError:
+                    if b.endswith('$'):
                         choice = '$'
                         select_op(choice)
-                        b ="1"
+                        b = "1"
                         break
-                    elif(b[-1]=='#'):
+                    elif b.endswith('#'):
                         print("Done. Terminating")
-                        exit()
+                        raise SystemExit(0)
                     else:
                         print("Not a valid number,please enter again")
                         c2 = True
-            other(choice,a,b)
-        elif(select_op(choice) == 1):
+            if not c1 and not c2:
+                other(choice, a, b)
+        elif op_status == 1:
             continue

@@ -32,7 +32,7 @@ After compiling, you can run the executable. The program will wait for you to ty
 
 If you provide the encrypted message:
 ```
-TQXA IADXP
+TQXXA IADXP
 ```
 
 The program will output the decrypted message:
